@@ -1,0 +1,18 @@
+[Unit]
+Description=RFID Pi Relay Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=spatialty
+Group=spatialty
+WorkingDirectory=/home/spatialty/pi_relay_agent
+Environment=PYTHONUNBUFFERED=1
+ExecStartPre=/bin/sleep 15
+ExecStart=/home/spatialty/pi_relay_agent/.venv/bin/python -u /home/spatialty/pi_relay_agent/agent.py
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
